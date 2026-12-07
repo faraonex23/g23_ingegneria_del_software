@@ -1,0 +1,5 @@
+<map id="Grafico della gerarchia delle classi" name="Grafico della gerarchia delle classi">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,5,100,31"/>
+<area shape="rect" id="Node000001" href="$classit_1_1unisa_1_1aule_1_1ui_1_1App.html" title="Punto di avvio JavaFX: compone gli oggetti e mostra la schermata principale." alt="" coords="148,5,295,31"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="114,15,148,15,148,21,114,21"/>
+</map>

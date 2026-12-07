@@ -1,0 +1,5 @@
+<map id="Grafico della gerarchia delle classi" name="Grafico della gerarchia delle classi">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,13,151,38"/>
+<area shape="rect" id="Node000001" href="$classit_1_1unisa_1_1aule_1_1persistence_1_1FileArchivioRepository.html" title="Implementazione di ArchivioRepository su file, con serializzazione Java." alt="" coords="199,5,384,45"/>
+<area shape="poly" id="edge2_Node000000_Node000001" title=" " alt="" coords="165,23,198,23,198,28,165,28"/>
+</map>

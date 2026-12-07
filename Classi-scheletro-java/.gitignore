@@ -1,8 +1,6 @@
 # Maven
 target/
 
-# Documentazione generata da Doxygen
-docs/doxygen/
 
 # Archivio locale dell'applicazione
 *.dat
