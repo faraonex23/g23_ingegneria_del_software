@@ -1,0 +1,19 @@
+# Maven
+target/
+
+# Documentazione generata da Doxygen
+docs/doxygen/
+
+# Archivio locale dell'applicazione
+*.dat
+
+# IDE e sistema operativo
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+nbproject/
+.DS_Store
+Thumbs.db
