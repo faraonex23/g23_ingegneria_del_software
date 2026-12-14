@@ -1,0 +1,12 @@
+PROJECT_NAME           = "Sistema di Gestione Prenotazione Aule"
+OUTPUT_LANGUAGE        = Italian
+OPTIMIZE_OUTPUT_JAVA   = YES
+INPUT                  = src/main/java
+FILE_PATTERNS          = *.java
+RECURSIVE              = YES
+OUTPUT_DIRECTORY       = docs
+HTML_OUTPUT            = doxygen
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+WARN_IF_UNDOCUMENTED   = YES
+WARN_NO_PARAMDOC       = YES
