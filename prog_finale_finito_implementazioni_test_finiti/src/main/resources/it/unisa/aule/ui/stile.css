@@ -1,0 +1,67 @@
+/* Foglio di stile della GUI - Dark Mode (Sistema di Gestione Prenotazione Aule) */
+.root {
+    -fx-font-size: 13px;
+    -fx-base: #1e293b;
+    -fx-background-color: #0f172a;
+    -fx-control-inner-background: #1e293b;
+}
+
+.label {
+    -fx-text-fill: #f1f5f9;
+}
+
+.text-field,
+.combo-box {
+    -fx-text-fill: #f8fafc;
+    -fx-prompt-text-fill: #94a3b8;
+    -fx-background-color: #1e293b;
+    -fx-border-color: #475569;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #f8fafc;
+}
+
+.campo-errato,
+.campo-errato .text-field,
+.campo-errato .combo-box {
+    -fx-border-color: #fb7185;
+    -fx-border-width: 2px;
+    -fx-border-radius: 3px;
+}
+
+.messaggio-errore {
+    -fx-text-fill: #fb7185;
+    -fx-font-weight: bold;
+}
+
+.messaggio-ok {
+    -fx-text-fill: #34d399;
+    -fx-font-weight: bold;
+}
+
+.barra {
+    -fx-padding: 8px 12px;
+    -fx-spacing: 8px;
+    -fx-alignment: center-left;
+    -fx-background-color: #1e293b;
+    -fx-border-color: transparent transparent #334155 transparent;
+}
+
+.titolo-sezione {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #93c5fd;
+}
+
+.table-view {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-style: italic;
+}

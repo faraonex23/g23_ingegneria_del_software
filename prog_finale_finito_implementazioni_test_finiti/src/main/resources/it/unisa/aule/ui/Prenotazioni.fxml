@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Vista della sezione Prenotazioni (UC-10 – UC-13), con il modulo di inserimento rapido (IU-GEN-03).
+    Il controller (PrenotazioniController) è creato da App e passato al loader con setController:
+    per questo qui non c'è l'attributo fx:controller.
+-->
+
+<?import it.unisa.aule.ui.SelettoreFiltrabile?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml">
+    <top>
+        <VBox>
+            <!-- Modulo di inserimento rapido -->
+            <TitledPane text="Nuova prenotazione" collapsible="true">
+                <GridPane hgap="10" vgap="8">
+                    <padding>
+                        <Insets top="12" right="12" bottom="12" left="12"/>
+                    </padding>
+
+                    <Label text="Aula" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <HBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <SelettoreFiltrabile fx:id="aula" suggerimento="Filtra aule"/>
+                        <TextField fx:id="capienzaMinima" promptText="Capienza min." prefColumnCount="7"/>
+                    </HBox>
+                    <Label text="Docente" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                    <SelettoreFiltrabile fx:id="docente" suggerimento="Filtra docenti"
+                                         GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                    <Label text="Attività" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <HBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <ComboBox fx:id="tipo"/>
+                        <TextField fx:id="denominazione" promptText="Nome del corso o titolo del seminario"
+                                   prefColumnCount="24"/>
+                    </HBox>
+                    <Label text="Quando" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                    <HBox spacing="6" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                        <DatePicker fx:id="data" promptText="gg/mm/aaaa" prefWidth="140"/>
+                        <Label text="dalle"/>
+                        <ComboBox fx:id="inizio"/>
+                        <Label text="alle"/>
+                        <ComboBox fx:id="fine"/>
+                    </HBox>
+
+                    <HBox spacing="6" GridPane.columnIndex="3" GridPane.rowIndex="2">
+                        <CheckBox fx:id="ricorrente" text="Ogni settimana fino al"/>
+                        <DatePicker fx:id="termine" promptText="gg/mm/aaaa" prefWidth="140"/>
+                    </HBox>
+                    <Button text="Prenota" defaultButton="true" onAction="#onPrenota"
+                            GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                    <Label fx:id="esito" styleClass="messaggio-errore" wrapText="true" maxWidth="340"
+                           GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.columnSpan="4"/>
+                </GridPane>
+            </TitledPane>
+
+            <!-- Filtro e ordinamento dell'elenco -->
+            <HBox styleClass="barra">
+                <Label text="Elenco:"/>
+                <ComboBox fx:id="criterio" onAction="#onFiltra"/>
+                <SelettoreFiltrabile fx:id="filtroAula" suggerimento="Filtra aule"/>
+                <SelettoreFiltrabile fx:id="filtroDocente" suggerimento="Filtra docenti"/>
+                <Label text="Ordina per:"/>
+                <ComboBox fx:id="ordine" onAction="#onFiltra"/>
+                <Button text="Mostra" onAction="#onFiltra"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <!-- L'ordine è scelto con "Ordina per" (FI-PRE-05, FI-PRE-08): le intestazioni non riordinano. -->
+        <TableView fx:id="tabella">
+            <columns>
+                <TableColumn fx:id="colonnaData" text="Data" prefWidth="125" sortable="false"/>
+                <TableColumn fx:id="colonnaOrario" text="Orario" prefWidth="110" sortable="false"/>
+                <TableColumn fx:id="colonnaAula" text="Aula" prefWidth="170" sortable="false"/>
+                <TableColumn fx:id="colonnaDocente" text="Docente" prefWidth="170" sortable="false"/>
+                <TableColumn fx:id="colonnaTipo" text="Tipo" prefWidth="95" sortable="false"/>
+                <TableColumn fx:id="colonnaAttivita" text="Attività" prefWidth="210" sortable="false"/>
+                <TableColumn fx:id="colonnaRicorrenza" text="Ricorrenza settimanale" prefWidth="175" sortable="false"/>
+            </columns>
+            <placeholder>
+                <Label fx:id="nessunRisultato" text="Nessuna prenotazione"/>
+            </placeholder>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox styleClass="barra">
+            <Button fx:id="modifica" text="Modifica" onAction="#onModifica"/>
+            <Button fx:id="elimina" text="Elimina" onAction="#onElimina"/>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Schermata principale: una scheda per sezione (IU-GEN-02).
+    Il contenuto delle schede è la vista dei tre controller, inserita da MainController.initialize().
+    Il controller è passato al loader con setController: qui non c'è l'attributo fx:controller.
+-->
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+
+<TabPane xmlns:fx="http://javafx.com/fxml" fx:id="schede" tabClosingPolicy="UNAVAILABLE">
+    <tabs>
+        <Tab fx:id="schedaPrenotazioni" text="Prenotazioni"/>
+        <Tab fx:id="schedaAule" text="Aule"/>
+        <Tab fx:id="schedaDocenti" text="Docenti"/>
+    </tabs>
+</TabPane>
